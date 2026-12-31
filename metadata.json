@@ -1,0 +1,6 @@
+{
+  "name": "Football Legends – عظماء كرة القدم",
+  "description": "محاكاة كرة قدم ثلاثية الأبعاد بالوضع الأفقي مع مهنة اللاعب وحارس المرمى ومهنة الحكم، وذكاء اصطناعي تفاعلي وحوار وتعليق صوتي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

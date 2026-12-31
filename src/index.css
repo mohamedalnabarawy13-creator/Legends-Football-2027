@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --fl-black: #040812;
+  --fl-navy: #0a1428;
+  --fl-navy-light: #13254a;
+  --fl-blue: #22a7ff;
+  --fl-blue-soft: #63c5ff;
+  --fl-silver: #c8d4e3;
+  --fl-white: #f6f9fc;
+  --fl-gold: #f4c430;
+  --fl-volt: #d8ff1c;
+  --fl-danger: #ef4444;
+  --fl-ok: #22c55e;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--fl-black);
+  color: var(--fl-white);
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Cairo', sans-serif;
+}
+
+.font-num {
+  font-family: 'JetBrains Mono', 'Barlow Condensed', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area utilities for notched landscape Android phones */
+.safe-pad {
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+
+/* Cinematic sweeps for splash and transitions */
+@keyframes fl-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fl-logo-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(12px);
+    letter-spacing: 0.25em;
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+    letter-spacing: 0.08em;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    letter-spacing: 0.08em;
+  }
+}
+
+@keyframes fl-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fl-sweep {
+  animation: fl-sweep 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fl-logo {
+  animation: fl-logo-reveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fl-fade {
+  animation: fl-fade-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar styling for modals only */
+.fl-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.fl-scroll::-webkit-scrollbar-track {
+  background: rgba(10, 20, 40, 0.5);
+}
+.fl-scroll::-webkit-scrollbar-thumb {
+  background: rgba(99, 197, 255, 0.4);
+  border-radius: 999px;
+}
+
+/* Subtle gold-bordered active button matching reference layout */
+.fl-gold-ring {
+  border: 2px solid var(--fl-gold);
+  box-shadow: 0 0 18px rgba(244, 196, 48, 0.25), inset 0 0 12px rgba(244, 196, 48, 0.1);
+}
+
+.fl-panel {
+  background: rgba(7, 14, 28, 0.88);
+  border: 1px solid rgba(200, 212, 227, 0.18);
+}
+
+.fl-panel-dark {
+  background: rgba(4, 8, 18, 0.92);
+  border: 1px solid rgba(200, 212, 227, 0.14);
+}
